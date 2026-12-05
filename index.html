@@ -46,7 +46,7 @@ nav a{text-decoration:none;opacity:.9;padding:6px 0}nav a:hover{opacity:1;text-d
 nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-weight:700}
 @media(max-width:700px){nav .links{display:none}}
 </style>
-<nav><div class="wrap"><b>Eben Ezer Mulongo</b><span class="links"><a href="#formations">Formations</a> &nbsp; <a href="#realisations">Réalisations</a> &nbsp; <a href="#bio">Biographie</a> &nbsp; <a href="#terrain">Terrain</a> &nbsp; <a href="#contact">Contact</a></span><a class="reg" href="https://wa.me/243991052059?text=Bonjour%20Monsieur%20Logiciel%2C%20je%20voudrais%20m%27inscrire%20%C3%A0%20une%20formation">S'inscrire</a></div></nav>
+<nav><div class="wrap"><b>Eben Ezer Mulongo</b><span class="links"><a href="#formations">Formations</a> &nbsp; <a href="#realisations">Réalisations</a> &nbsp; <a href="#bio">Biographie</a> &nbsp; <a href="#terrain">Terrain</a> &nbsp; <a href="#contact">Contact</a></span><a class="reg" href="#formulaire">S'inscrire</a></div></nav>
 
 <style>
 .hero{background:radial-gradient(1200px 500px at 85% 10%,#16785f 0,transparent 60%),var(--mal);color:#fff;padding-top:clamp(36px,5vw,80px);position:relative;overflow:hidden}
@@ -77,8 +77,8 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
   <h1>Eben Ezer Mulongo</h1>
   <p class="nick">« Monsieur Logiciel »</p>
   <p class="lead">Géologue et géotechnicien à Kolwezi, enseignant au département de géologie de l'Université de Kolwezi. Il forme chacun à maîtriser l'ordinateur et les logiciels professionnels, du tout premier clic jusqu'aux cartes, aux plans et aux modèles 3D.</p>
-  <div class="cta"><a class="btn" href="https://wa.me/243991052059?text=Bonjour%20Monsieur%20Logiciel%2C%20je%20voudrais%20m%27inscrire%20%C3%A0%20une%20formation">Je m'inscris sur WhatsApp</a><a class="btn ghost" href="#formations">Voir les formations</a></div>
-  <div class="stats"><div><b>300+</b><span>étudiants encadrés en SIG</span></div><div><b>15+</b><span>logiciels enseignés</span></div><div><b>3+ ans</b><span>de terrain minier</span></div></div>
+  <div class="cta"><a class="btn" href="https://wa.me/243991052059?text=Bonjour%20Monsieur%20Logiciel%2C%20je%20voudrais%20m%27inscrire%20%C3%A0%20une%20formation">Je m'inscris sur WhatsApp</a><a class="btn ghost" href="#formulaire">Remplir le formulaire</a></div>
+  <div class="stats"><div><b>300+</b><span>étudiants encadrés en SIG</span></div><div><b>14</b><span>logiciels enseignés</span></div><div><b>3+ ans</b><span>de terrain minier</span></div></div>
  </div>
  <figure class="inset"><img src="eben-ezer-mulongo-geologue-kolwezi.jpg" alt="Portrait d'Eben Ezer Mulongo, géologue et formateur à Kolwezi"><figcaption><span>Eben Ezer Mulongo</span><span>Kolwezi, Lualaba</span></figcaption><span class="badge">Débutants<br>bienvenus !</span></figure>
 </div></header>
@@ -103,7 +103,7 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
 @media(max-width:860px){.cards,.plus{grid-template-columns:1fr}}
 </style>
 <section class="band" id="formations"><div class="wrap">
- <div class="form-head"><div><span class="kick">Formations pratiques</span><h2>Apprenez avec « Monsieur Logiciel »</h2></div><p>Chaque participant travaille sur un ordinateur, avec des exemples concrets de Kolwezi. Vous n'avez jamais touché un ordinateur ? On commence ensemble par la base.</p></div>
+ <div class="form-head"><div><span class="kick">Formations pratiques</span><h2>14 logiciels à apprendre avec « Monsieur Logiciel »</h2></div><p>Chaque participant travaille sur un ordinateur, avec des exemples concrets de Kolwezi. Vous n'avez jamais touché un ordinateur ? On commence ensemble par la base.</p></div>
  <div class="cards">
   <article class="card new"><div class="top"><small>Informatique de base et bureautique</small><h3>Ordinateur, Word, Excel, PowerPoint</h3><span class="lvl">Zéro expérience</span></div>
    <ul><li><b>L'ordinateur :</b> allumer, souris, clavier, fichiers et dossiers, clé USB, internet et e-mail</li><li><b>Word :</b> écrire, mettre en forme, tableaux, rapport ou mémoire avec table des matières automatique</li><li><b>Excel :</b> tableaux, formules (somme, moyenne), graphiques, gestion de données</li><li><b>PowerPoint :</b> diapositives claires pour une présentation ou une soutenance</li></ul>
@@ -160,6 +160,24 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
 .pay{margin-top:22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:linear-gradient(120deg,#e4002b,#b8001f);color:#fff;border-radius:14px;padding:20px 26px;box-shadow:0 10px 26px rgba(228,0,43,.25)}
 .pay .amt{font:900 clamp(40px,6vw,60px)/1 Archivo;background:#fff;color:#c8001f;border-radius:12px;padding:10px 18px}
 .pay b{font-family:Archivo;font-size:21px}.pay p{margin:4px 0 0;max-width:62ch}.pay strong{white-space:nowrap;font-size:19px}
+.formbox{margin-top:34px;border:2px solid var(--mal);border-radius:16px;overflow:hidden;background:var(--bg)}
+.fhead{background:var(--mal);color:#fff;padding:22px 26px}.fhead h3{font-size:26px;margin:0 0 4px}.fhead p{margin:0;opacity:.92;max-width:70ch}
+#fi{padding:24px 26px;display:grid;gap:18px}
+#fi label{display:grid;gap:6px;font-weight:600;font-size:16px}
+#fi input:not([type=radio]):not([type=checkbox]),#fi select,#fi textarea{font:16px "Source Sans 3",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+#fi input:focus,#fi select:focus,#fi textarea:focus{outline:3px solid var(--cu);outline-offset:1px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#fi fieldset{border:1.5px solid var(--line);border-radius:10px;padding:12px 16px 14px;margin:0}
+#fi legend{font-weight:700;padding:0 6px}#fi legend span{font-weight:400;color:var(--soft);font-size:15px}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.chk label,.chk1 label{display:flex!important;align-items:center;gap:8px;font-weight:400!important;min-height:40px;padding:4px 10px;border-radius:8px;background:var(--mal2);cursor:pointer}
+.chk1{display:flex;flex-wrap:wrap;gap:8px}
+.chk input,.chk1 input{width:20px;height:20px;accent-color:var(--cu)}
+.chk .grp{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--soft);margin-top:6px}
+.send{min-height:54px;border:0;border-radius:10px;background:#25D366;color:#fff;font:700 18px Archivo,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+.send:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.err{color:#c8001f;font-weight:600;margin:0;min-height:1em}.note{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.row2,.row3{grid-template-columns:1fr}}
 .why{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;list-style:none}
 .why li{border-top:3px solid var(--mal);padding-top:10px;font-size:16px}.why b{display:block}
 @media(max-width:860px){.steps{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -172,19 +190,44 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
   <li><b>Fixons le prix ensemble</b><p>Le prix de la formation est fixé après discussion, selon la formation choisie et la formule (individuelle ou en groupe).</p></li>
  </ol>
  <div class="pay"><div class="amt">10 $</div><div><b>Frais d'inscription par Airtel Money</b><p>Numéro : <strong>+243 991 052 059</strong>. Après l'envoi, faites une capture du message de confirmation et envoyez-la sur WhatsApp : votre place est réservée.</p></div></div>
+ <div class="formbox" id="formulaire">
+  <div class="fhead"><h3>Formulaire d'inscription</h3><p>Remplissez ce formulaire, puis appuyez sur le bouton vert : votre demande s'ouvre directement dans WhatsApp, déjà rédigée. Il vous suffit d'appuyer sur « Envoyer ».</p></div>
+  <form id="fi" novalidate>
+   <div class="row2">
+    <label>Nom complet *<input id="f_nom" autocomplete="name" required placeholder="Ex. : Mbuyi Kalenga Jean"></label>
+    <label>Numéro WhatsApp *<input id="f_tel" type="tel" autocomplete="tel" required placeholder="Ex. : 0991234567"></label>
+   </div>
+   <div class="row2">
+    <label>Vous êtes
+     <select id="f_statut"><option>Étudiant(e)</option><option>Enseignant(e)</option><option>Professionnel(le) du secteur minier</option><option>Agent d'entreprise ou d'administration</option><option>Autre</option></select></label>
+    <label>Votre niveau en informatique
+     <select id="f_niveau"><option>Je n'ai jamais utilisé un ordinateur</option><option>Débutant : je connais un peu</option><option>Moyen : j'utilise déjà quelques logiciels</option><option>Avancé : je veux me perfectionner</option></select></label>
+   </div>
+   <fieldset><legend>Logiciels qui vous intéressent * <span>(14 au choix, cochez-en un ou plusieurs)</span></legend><div id="f_soft" class="chk"></div></fieldset>
+   <div class="row3">
+    <fieldset><legend>Formule</legend><div class="chk1"><label><input type="radio" name="f_form" value="Cours individuel" checked> Individuel</label><label><input type="radio" name="f_form" value="Cours en groupe"> En groupe</label></div></fieldset>
+    <fieldset><legend>Disponibilité</legend><div class="chk1"><label><input type="checkbox" name="f_dispo" value="Matin"> Matin</label><label><input type="checkbox" name="f_dispo" value="Après-midi"> Après-midi</label><label><input type="checkbox" name="f_dispo" value="Soir"> Soir</label><label><input type="checkbox" name="f_dispo" value="Week-end"> Week-end</label></div></fieldset>
+    <fieldset><legend>Avez-vous un ordinateur ?</legend><div class="chk1"><label><input type="radio" name="f_pc" value="Oui" checked> Oui</label><label><input type="radio" name="f_pc" value="Non"> Non</label></div></fieldset>
+   </div>
+   <label>Message (facultatif)<textarea id="f_msg" rows="3" placeholder="Ex. : je prépare mon mémoire et je veux apprendre QGIS"></textarea></label>
+   <p class="err" id="f_err" role="alert"></p>
+   <button type="submit" class="send">Envoyer mon inscription sur WhatsApp</button>
+   <p class="note">Rappel : l'inscription est confirmée après l'envoi des 10 $ par Airtel Money au +243 991 052 059.</p>
+  </form>
+ </div>
  <ul class="why">
   <li><b>Pratique d'abord</b>On apprend en faisant, chacun sur un PC.</li>
   <li><b>Cas de Kolwezi</b>Exemples tirés de vrais projets du Lualaba.</li>
   <li><b>Tous niveaux</b>Du premier clic au niveau professionnel.</li>
   <li><b>Patience garantie</b>Chaque étape expliquée simplement.</li>
  </ul>
- <p style="margin-top:28px"><a class="btn" href="https://wa.me/243991052059?text=Bonjour%20Monsieur%20Logiciel%2C%20je%20voudrais%20m%27inscrire%20%C3%A0%20une%20formation">Je m'inscris maintenant</a></p>
-</div></section>
+ </div></section>
 
 <style>
 .bio{background:var(--mal2)}
 .bio .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
 .bio p{max-width:68ch}
+.feat{margin:0 0 22px;position:relative}.feat img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.18);border:6px solid #fff}.feat figcaption{font-size:15px;color:var(--soft);padding-top:8px}
 .en{background:var(--bg);border-left:4px solid var(--cu);padding:22px 24px;border-radius:6px;align-self:start}
 .en p{font-size:16px}
 .tl{list-style:none;margin:26px 0 0;padding:0}
@@ -202,6 +245,7 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
   <p>Depuis novembre 2025, il enseigne au département de géologie de l'UNIKOL, où il encadre les travaux de terrain et les travaux pratiques de géomatique pour plusieurs centaines d'étudiants. Il est membre du bureau d'études EGS SARL. Ses étudiants le surnomment « Monsieur Logiciel », pour sa maîtrise des outils numériques et sa patience à les transmettre.</p>
  </div>
  <div>
+  <figure class="feat"><img src="eben-ezer-mulongo-geologue-terrain-kolwezi.jpg" alt="Eben Ezer Mulongo, géologue, sur le terrain avec un collègue" loading="lazy"><figcaption>Eben Ezer Mulongo (à droite) sur le terrain avec un collègue.</figcaption></figure>
   <aside class="en" lang="en"><h3>In English</h3><p>Eben Ezer Mulongo is a Congolese exploration geologist and geotechnician based in Kolwezi, DRC. He holds a degree in geotechnics and hydrogeology from the University of Kolwezi and is completing a master's in digital geology and mining informatics. His experience spans Gécamines, Kamoa-Kakula and exploration projects at Tondo, Kansongwe and Nzilo. He teaches in UNIKOL's geology department and trains people in office software, CAD, GIS and Python.</p></aside>
   <ol class="tl">
    <li><time>Nov. 2025 – aujourd'hui</time><b>Université de Kolwezi</b><span>Enseignement, travaux de terrain, TP de géomatique</span></li>
@@ -261,6 +305,18 @@ footer{background:var(--mal);color:#fff;padding:22px max(5vw,16px) 90px;font-siz
 const SOFT=['Word','Excel','PowerPoint','AutoCAD','Civil 3D','QGIS','ArcGIS Pro','Surfer','Global Mapper','Google Earth','Leapfrog Geo','Dips','Phase2','Python'];
 const tr=document.getElementById('track');
 tr.innerHTML=[...SOFT,...SOFT].map(s=>`<span>${s}</span>`).join('');
+const GRP=[["Bureautique",["Word","Excel","PowerPoint"]],["CAO",["AutoCAD","Civil 3D"]],["SIG et cartographie",["QGIS","ArcGIS Pro","Surfer","Global Mapper","Google Earth"]],["Modélisation et géotechnique",["Leapfrog Geo","Dips","Phase2"]],["Programmation",["Python"]]];
+document.getElementById('f_soft').innerHTML=GRP.map(([g,l])=>`<div class="grp">${g}</div>`+l.map(s=>`<label><input type="checkbox" name="f_s" value="${s}"> ${s}</label>`).join('')).join('');
+document.getElementById('fi').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const all=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+ const nom=v('f_nom'),tel=v('f_tel'),soft=all('f_s'),err=document.getElementById('f_err');
+ if(!nom||!tel||!soft.length){err.textContent='Merci de remplir votre nom, votre numéro WhatsApp et de cocher au moins un logiciel.';return}
+ err.textContent='';
+ const txt=['Bonjour Monsieur Logiciel, je souhaite m\'inscrire à une formation.','','Nom : '+nom,'WhatsApp : '+tel,'Statut : '+v('f_statut'),'Niveau : '+v('f_niveau'),'Logiciels : '+soft.join(', '),'Formule : '+all('f_form').join(''),'Disponibilité : '+(all('f_dispo').join(', ')||'à discuter'),'Ordinateur : '+all('f_pc').join(''),v('f_msg')?'Message : '+v('f_msg'):''].filter(x=>x!=='').join('\n');
+ location.href='https://wa.me/243991052059?text='+encodeURIComponent(txt);
+});
 
 const R=[
 ["carte-anomalies-geochimiques-cuivre-qgis","QGIS","Carte des anomalies géochimiques en cuivre","sig"],
@@ -291,7 +347,7 @@ document.getElementById('lbx').addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
 
-const P=[["cartographie-geologique-terrain","Description d'affleurement sur le terrain"],["affleurement-katanga","Étude d'un affleurement, Lualaba"],["exploration-miniere-lualaba","Exploration minière en forêt claire"],["leve-geologique","Levé géologique avec l'équipe"],["description-echantillons","Description d'échantillons"],["tranchee-exploration","Relevé dans une tranchée"],["tranchee-cartographie","Cartographie le long d'une tranchée"],["observation-affleurement","Observation de la roche en place"],["itineraire-geologique","Itinéraire géologique"],["travaux-de-terrain","Travaux de terrain"],["mineralisation-cuivre-malachite","Minéralisation cuprifère (malachite)"],["echantillon-mineralise","Échantillon minéralisé"],["marteau-de-geologue","Le marteau du géologue"],["mission-terrain-equipe","Mission de terrain avec l'équipe"]];
+const P=[["geologue-terrain-kolwezi","Sur le terrain avec un collègue"],["cartographie-geologique-terrain","Description d'affleurement sur le terrain"],["affleurement-katanga","Étude d'un affleurement, Lualaba"],["exploration-miniere-lualaba","Exploration minière en forêt claire"],["leve-geologique","Levé géologique avec l'équipe"],["description-echantillons","Description d'échantillons"],["tranchee-exploration","Relevé dans une tranchée"],["tranchee-cartographie","Cartographie le long d'une tranchée"],["observation-affleurement","Observation de la roche en place"],["itineraire-geologique","Itinéraire géologique"],["travaux-de-terrain","Travaux de terrain"],["mineralisation-cuivre-malachite","Minéralisation cuprifère (malachite)"],["echantillon-mineralise","Échantillon minéralisé"],["marteau-de-geologue","Le marteau du géologue"],["mission-terrain-equipe","Mission de terrain avec l'équipe"]];
 const s=document.getElementById('strip');
 s.innerHTML=P.map(([f,c])=>`<figure><img src="eben-ezer-mulongo-${f}.jpg" alt="Eben Ezer Mulongo, géologue — ${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 const go=d=>s.scrollBy({left:d*s.clientWidth*0.8,behavior:'smooth'});
