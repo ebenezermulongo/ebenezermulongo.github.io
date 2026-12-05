@@ -136,11 +136,17 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
 .cat p{margin:0 0 12px;font-size:15px;opacity:.8}
 .cat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .cat li{background:#fff;color:#0a4537;border-radius:6px;padding:3px 10px;font-weight:600;font-size:15px}
+.cat{display:flex;flex-direction:column}.cat ul{flex:1;align-content:flex-start}
+.price{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.25)}
+.price div{flex:1;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;display:grid;gap:1px}
+.price span{font-size:13px;opacity:.8}.price b{font:800 24px/1.1 Archivo;color:#ffb98c}.price em{font-style:normal;font-size:13px;opacity:.85}
+.price .tbd b{font-size:17px;color:#fff}
+.cat.priced{border:2px solid var(--cu);background:rgba(208,105,47,.14)}
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cats{grid-template-columns:1fr}}
 </style>
 <section class="logi band" id="logiciels"><div class="wrap">
- <div class="head"><div><span class="kick" style="color:#ffb98c">Les logiciels</span><h2>Plus de 40 logiciels, classés par domaine</h2></div><div class="big" id="nsoft">40+</div></div>
+ <div class="head"><div><span class="kick" style="color:#ffb98c">Les logiciels</span><h2>Plus de 40 logiciels, classés par domaine, avec les tarifs</h2></div><div class="big" id="nsoft">40+</div></div>
  <div class="cats" id="cats"></div>
 </div></section>
 
@@ -148,24 +154,27 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
 .real{background:var(--mal2)}
 .real .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
 .real .head p{max-width:56ch;margin:0;color:var(--soft)}
+.cnt{margin:-6px 0 0;font-size:17px;color:var(--soft)}.cnt b{font:900 26px Archivo;color:var(--cu)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .filters button{min-height:42px;padding:6px 16px;border-radius:99px;border:2px solid var(--mal);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--mal);color:#fff}
 .filters button:focus-visible,.tile:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .tile{position:relative;display:block;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:left}
 .tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s}
 .tile:hover img{transform:scale(1.05)}
+.tile.big{grid-column:span 2}.tile.big img{aspect-ratio:16/9}
+.tile::after{content:"Agrandir";position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:#0a4537;font:700 13px "Source Sans 3";padding:3px 10px;border-radius:99px;opacity:0;transition:opacity .2s}.tile:hover::after{opacity:1}
 .tile span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:15px;line-height:1.3}
 .tile span b{display:inline-block;background:var(--cu);border-radius:4px;padding:1px 8px;font-size:13px;margin-bottom:5px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.tile.big{grid-column:auto}.tile.big img{aspect-ratio:4/3}}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(5,12,10,.92);display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px}
 .lb.on{display:flex}.lb img{max-width:100%;max-height:80vh;border-radius:6px;background:#fff}
 .lb p{color:#fff;margin:0;text-align:center}.lb button{position:absolute;top:14px;right:14px;min-width:46px;min-height:46px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;font-size:22px;cursor:pointer}
 </style>
 <section class="real band" id="realisations"><div class="wrap">
- <div class="head"><div><span class="kick">Réalisations</span><h2>Ce que vous apprendrez à faire</h2></div><p>Quelques travaux réalisés par Eben Ezer Mulongo avec les logiciels qu'il enseigne : cartes, modèles 3D, coupes et analyses géotechniques. Cliquez sur une image pour l'agrandir.</p></div>
+ <div class="head"><div><span class="kick">Réalisations</span><h2>Ce que vous apprendrez à faire</h2><p class="cnt"><b id="nreal">25</b> réalisations de « Monsieur Logiciel »</p></div><p>Quelques travaux réalisés par Eben Ezer Mulongo avec les logiciels qu'il enseigne : cartes, modèles 3D, coupes et analyses géotechniques. Cliquez sur une image pour l'agrandir.</p></div>
  <div class="filters" id="filters" role="group" aria-label="Filtrer les réalisations"></div>
  <div class="grid" id="grid"></div>
 </div></section>
@@ -198,6 +207,12 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
 .send:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 .err{color:#c8001f;font-weight:600;margin:0;min-height:1em}.note{margin:0;font-size:15px;color:var(--soft)}
 @media(max-width:760px){.row2,.row3{grid-template-columns:1fr}}
+.pay.bank{background:linear-gradient(120deg,#7a1f2b,#a52a3a);box-shadow:0 10px 26px rgba(122,31,43,.25)}.pay.bank .amt{color:#7a1f2b;font-size:clamp(30px,4vw,44px)}
+.tarifs{width:100%;border-collapse:collapse;margin-top:22px;font-size:17px}
+.tarifs caption{text-align:left;font:800 22px Archivo;padding-bottom:8px}
+.tarifs th,.tarifs td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+.tarifs th{background:var(--mal);color:#fff}.tarifs td:not(:first-child),.tarifs th:not(:first-child){text-align:right;white-space:nowrap}
+.tarifs td:not(:first-child){font:800 20px Archivo;color:var(--cu)}
 .why{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;list-style:none}
 .why li{border-top:3px solid var(--mal);padding-top:10px;font-size:16px}.why b{display:block}
 @media(max-width:860px){.steps{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -205,11 +220,24 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
 <section class="band" id="inscription"><div class="wrap">
  <span class="kick">Simple et rapide</span><h2>Comment s'inscrire</h2>
  <ol class="steps">
-  <li><b>Écrivez sur WhatsApp</b><p>Envoyez un message au +243 991 052 059 avec la formation qui vous intéresse.</p></li>
-  <li><b>Confirmez votre place : 10 $</b><p>Envoyez 10 $ par Airtel Money au +243 991 052 059. Ces 10 $ confirment votre inscription et vous réservent une place.</p></li>
-  <li><b>Fixons le prix ensemble</b><p>Le prix de la formation est fixé après discussion, selon la formation choisie et la formule (individuelle ou en groupe).</p></li>
+  <li><b>Inscrivez-vous : 10 $</b><p>Remplissez le formulaire ci-dessous, puis payez les 10 $ d'inscription par Airtel Money au +243 991 052 059. Ils confirment votre place.</p></li>
+  <li><b>1re tranche avant la formation</b><p>Le prix de la formation se paie en 2 tranches. La 1re tranche se règle avant le début de la formation, par virement à Equity BCDC.</p></li>
+  <li><b>2e tranche, puis on avance</b><p>La 2e tranche se règle ensuite, selon l'accord convenu. Les prix sont donnés par logiciel : voir les tarifs dans la section <a href="#logiciels">Logiciels</a>.</p></li>
  </ol>
- <div class="pay"><div class="amt">10 $</div><div><b>Frais d'inscription par Airtel Money</b><p>Numéro : <strong>+243 991 052 059</strong>. Après l'envoi, faites une capture du message de confirmation et envoyez-la sur WhatsApp : votre place est réservée.</p></div></div>
+ <div class="pay"><div class="amt">10 $</div><div><b>Inscription par Airtel Money</b><p>Numéro : <strong>+243 991 052 059</strong>. Après l'envoi, faites une capture du message de confirmation et envoyez-la sur WhatsApp : votre place est réservée.</p></div></div>
+ <div class="pay bank"><div class="amt">USD</div><div><b>Paiement de la formation : Equity BCDC</b><p>Compte en dollars : <strong>577100308112240</strong><br>1re tranche à payer avant la formation. Envoyez la preuve de paiement sur WhatsApp.</p></div></div>
+ <table class="tarifs"><caption>Tarifs par logiciel</caption><thead><tr><th>Domaine</th><th>En groupe</th><th>Individuel</th></tr></thead><tbody>
+  <tr><td>Bureautique (Word, Excel, PowerPoint…)</td><td>40 $</td><td>80 $</td></tr>
+  <tr><td>Cartographie, SIG et télédétection</td><td>30 $</td><td>70 $</td></tr>
+  <tr><td>Génie civil et CAO</td><td>30 $</td><td>100 $</td></tr>
+  <tr><td>Géotechnique</td><td>30 $</td><td>70 $</td></tr>
+  <tr><td>Hydrogéologie et hydrologie</td><td>30 $</td><td>70 $</td></tr>
+  <tr><td>Hydrochimie et environnement</td><td>30 $</td><td>70 $</td></tr>
+  <tr><td>Modélisation géologique et géophysique</td><td>40 $</td><td>100 $</td></tr>
+  <tr><td>Mines</td><td>50 $</td><td>100 $</td></tr>
+  <tr><td>Python</td><td>50 $</td><td>100 $</td></tr>
+ </tbody></table>
+ <p class="note" style="margin-top:8px">Les prix ci-dessus sont par logiciel, payables en 2 tranches. Les 10 $ d'inscription se paient à part, par Airtel Money.</p>
  <div class="formbox" id="formulaire">
   <div class="fhead"><h3>Formulaire d'inscription</h3><p>Remplissez ce formulaire, puis appuyez sur le bouton vert : votre demande s'ouvre directement dans WhatsApp, déjà rédigée. Il vous suffit d'appuyer sur « Envoyer ».</p></div>
   <form id="fi" novalidate>
@@ -232,7 +260,7 @@ nav .reg{background:var(--cu);border-radius:6px;padding:6px 14px;opacity:1;font-
    <label>Message (facultatif)<textarea id="f_msg" rows="3" placeholder="Ex. : je prépare mon mémoire et je veux apprendre QGIS"></textarea></label>
    <p class="err" id="f_err" role="alert"></p>
    <button type="submit" class="send">Envoyer mon inscription sur WhatsApp</button>
-   <p class="note">Rappel : l'inscription est confirmée après l'envoi des 10 $ par Airtel Money au +243 991 052 059.</p>
+   <p class="note">Rappel : inscription de 10 $ par Airtel Money au +243 991 052 059, puis 1re tranche de la formation à Equity BCDC (compte USD 577100308112240) avant le début.</p>
   </form>
  </div>
  <ul class="why">
@@ -323,19 +351,19 @@ footer{background:var(--mal);color:#fff;padding:22px max(5vw,16px) 90px;font-siz
 <script>
 {
 const GRP=[
-["Bureautique","Pour bien démarrer avec l'ordinateur",["Word","Excel","PowerPoint","Access","Publisher"]],
-["Cartographie, SIG et télédétection","Cartes, analyses spatiales, images satellites et drones",["QGIS","ArcGIS Pro","ArcMap","GRASS GIS","SAGA GIS","Global Mapper","Google Earth Pro","Surfer","Agisoft Metashape"]],
-["Modélisation géologique et géophysique","Modèles 3D, contrôle qualité des données, géophysique",["Leapfrog Geo","GeoQC","Geopsy"]],
-["Mines","Conception, planification et ventilation minière",["GEOVIA Surpac","Maptek Vulcan","Datamine Studio RM","VentSim Design"]],
-["Géotechnique","Discontinuités, stabilité des talus et des galeries, tassements",["Dips","Phase2 (RS2)","Unwedge","Settle3D","GeoStudio"]],
-["Hydrogéologie et hydrologie","Nappes, forages d'eau, bassins versants et crues",["Visual MODFLOW Flex","GESFOR","HEC-HMS","HEC-RAS","Hydrology Studio"]],
-["Hydrochimie et environnement","Qualité des eaux, diagrammes et bilans",["Diagrammes (Piper, Schoeller)","GoldSim"]],
-["Génie civil et CAO","Plans, routes, terrassements, bâtiments et chaussées",["AutoCAD","Civil 3D","Covadis","ArchiCAD","SketchUp","Alizé-LCPC"]],
-["Programmation et statistiques","Automatiser et analyser les données",["Python","R"]]
+["Bureautique","Pour bien démarrer avec l'ordinateur",["Word","Excel","PowerPoint","Access","Publisher"],[["En groupe","40 $"],["Individuel","80 $"]]],
+["Cartographie, SIG et télédétection","Cartes, analyses spatiales, images satellites et drones",["QGIS","ArcGIS Pro","ArcMap","GRASS GIS","SAGA GIS","Global Mapper","Google Earth Pro","Surfer","Agisoft Metashape"],[["En groupe","30 $"],["Individuel","70 $"]]],
+["Modélisation géologique et géophysique","Modèles 3D, contrôle qualité des données, géophysique",["Leapfrog Geo","GeoQC","Geopsy"],[["En groupe","40 $"],["Individuel","100 $"]]],
+["Mines","Conception, planification et ventilation minière",["GEOVIA Surpac","Maptek Vulcan","Datamine Studio RM","VentSim Design"],[["En groupe","50 $"],["Individuel","100 $"]]],
+["Géotechnique","Discontinuités, stabilité des talus et des galeries, tassements",["Dips","Phase2 (RS2)","Unwedge","Settle3D","GeoStudio"],[["En groupe","30 $"],["Individuel","70 $"]]],
+["Hydrogéologie et hydrologie","Nappes, forages d'eau, bassins versants et crues",["Visual MODFLOW Flex","GESFOR","HEC-HMS","HEC-RAS","Hydrology Studio"],[["En groupe","30 $"],["Individuel","70 $"]]],
+["Hydrochimie et environnement","Qualité des eaux, diagrammes et bilans",["Diagrammes (Piper, Schoeller)","GoldSim"],[["En groupe","30 $"],["Individuel","70 $"]]],
+["Génie civil et CAO","Plans, routes, terrassements, bâtiments et chaussées",["AutoCAD","Civil 3D","Covadis","ArchiCAD","SketchUp","Alizé-LCPC"],[["En groupe","30 $"],["Individuel","100 $"]]],
+["Programmation et statistiques","Automatiser et analyser les données",["Python","R"],[["Python en groupe","50 $"],["Python individuel","100 $"]]]
 ];
 const SOFT=GRP.flatMap(g=>g[2]);
 const tr=document.getElementById('track');
-document.getElementById('cats').innerHTML=GRP.map(([g,d,l])=>`<article class="cat"><h3>${g}<small>${l.length} logiciel${l.length>1?'s':''}</small></h3><p>${d}</p><ul>${l.map(s=>`<li>${s}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('cats').innerHTML=GRP.map(([g,d,l,pr])=>`<article class="cat${pr?' priced':''}"><h3>${g}<small>${l.length} logiciel${l.length>1?'s':''}</small></h3><p>${d}</p><ul>${l.map(s=>`<li>${s}</li>`).join('')}</ul><div class="price">${pr?pr.map(([f,m])=>`<div><span>${f}</span><b>${m}</b><em>par logiciel</em></div>`).join(''):'<div class="tbd"><span>Tarif</span><b>Sur demande</b></div>'}</div></article>`).join('');
 document.getElementById('nsoft').textContent=SOFT.length;
 tr.innerHTML=[...SOFT,...SOFT].map(s=>`<span>${s}</span>`).join('');
 document.getElementById('f_soft').innerHTML=GRP.map(([g,,l])=>`<div class="grp">${g}</div>`+l.map(s=>`<label><input type="checkbox" name="f_s" value="${s}"> ${s}</label>`).join('')).join('');
@@ -351,27 +379,39 @@ document.getElementById('fi').addEventListener('submit',e=>{
 });
 
 const R=[
+["sondages-3d-leapfrog","Leapfrog Geo","Visualisation 3D des sondages et des teneurs","3d",1],
+["gradient-horizontal-du-bouguer","QGIS","Gradient horizontal du Bouguer : contacts de densité","geoph",1],
+["anomalie-de-bouguer-regionale-kolwezi","QGIS","Anomalie de Bouguer régionale, secteur de Kolwezi","geoph"],
+["anomalie-magnetique-tmi","QGIS","Anomalie magnétique TMI corrigée","geoph"],
+["anomalie-gravimetrique-residuelle","QGIS","Anomalie gravimétrique résiduelle","geoph"],
+["mnt-ombrage-courbes-de-niveau","QGIS","Modèle numérique de terrain, ombrage et courbes de niveau","sig",1],
+["carte-des-pentes","QGIS","Carte des pentes dérivée du MNT","sig"],
+["interpolation-idw-cuivre","QGIS","Interpolation IDW des teneurs en cuivre","sig"],
+["cadre-geologique-regional-katanga","QGIS","Cadre géologique régional du Katanga","sig"],
+["carte-geologique-sud-ouest-katanga","QGIS","Carte géologique du Sud-Ouest du Katanga","sig"],
+["carte-geologique-du-secteur","QGIS","Carte géologique de secteur avec carte de situation","sig"],
+["lignes-de-coupe-corps-mineralise","QGIS","Lignes de coupe et corps minéralisé","sig"],
+["geochimie-du-cuivre-par-sondage","QGIS","Géochimie du cuivre par sondage","sig"],
 ["carte-anomalies-geochimiques-cuivre-qgis","QGIS","Carte des anomalies géochimiques en cuivre","sig"],
 ["carte-teneurs-or-sediments-de-ruisseau","QGIS","Teneurs en or dans les sédiments de ruisseau","sig"],
 ["carte-geologique-de-surface-qgis","QGIS","Carte géologique de surface d'un prospect","sig"],
 ["carte-collectivites-mutshatsha","QGIS","Collectivités du territoire de Mutshatsha","sig"],
 ["carte-chefferie-shabunda","QGIS","Carte administrative de la chefferie de Shabunda","sig"],
 ["carte-arcgis-pro-mine-a-ciel-ouvert","ArcGIS Pro","Délimitation d'une mine à ciel ouvert","sig"],
-["modele-geologique-3d-leapfrog","Leapfrog Geo","Modèle géologique 3D","3d"],
+["modele-geologique-3d-leapfrog","Leapfrog Geo","Modèle géologique 3D","3d",1],
 ["modele-numerique-cobalt-leapfrog","Leapfrog Geo","Modèle numérique des teneurs en cobalt","3d"],
+["section-geologique-leapfrog","Leapfrog Geo","Section géologique avec sondages","3d"],
 ["coupe-geologique-leapfrog","Leapfrog Geo","Coupe géologique interprétée","3d"],
-["courbe-tonnage-teneur","Estimation","Courbe tonnage-teneur d'un gisement","3d"],
 ["stereogramme-dips","Dips","Stéréogramme des densités de pôles","geo"],
-["stabilite-galerie-souterraine","Rocscience","Stabilité d'une galerie souterraine","geo"],
-["trace-de-route-google-earth","Google Earth","Tracé de route sur image satellite","cao"]
+["stabilite-galerie-souterraine","Rocscience","Stabilité d'une galerie souterraine","geo"]
 ];
-const F=[["all","Tout voir"],["sig","Cartographie SIG"],["3d","Modélisation 3D"],["geo","Géotechnique"],["cao","Tracés et plans"]];
+const F=[["all","Tout voir"],["sig","Cartographie SIG"],["geoph","Géophysique"],["3d","Modélisation 3D"],["geo","Géotechnique"]];
 const g=document.getElementById('grid'),fl=document.getElementById('filters');
-const draw=k=>{g.innerHTML=R.filter(r=>k==='all'||r[3]===k).map(([f,s,t])=>`<button class="tile" data-f="${f}" data-t="${t}"><img src="eben-ezer-mulongo-${f}.jpg" alt="${t} — réalisation d'Eben Ezer Mulongo avec ${s}" loading="lazy"><span><b>${s}</b><br>${t}</span></button>`).join('');
+const draw=k=>{g.innerHTML=R.filter(r=>k==='all'||r[3]===k).map(([f,s,t,c,b])=>`<button class="tile${b&&k==='all'?' big':''}" data-f="${f}" data-t="${t}"><img src="eben-ezer-mulongo-${f}.jpg" alt="${t} — réalisation d'Eben Ezer Mulongo avec ${s}" loading="lazy"><span><b>${s}</b><br>${t}</span></button>`).join('');
  fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
 fl.innerHTML=F.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('');
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.k)});
-draw('all');
+draw('all');document.getElementById('nreal').textContent=R.length;
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');let last=null;
 g.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;last=t;lbi.src=`eben-ezer-mulongo-${t.dataset.f}.jpg`;lbi.alt=t.dataset.t;lbt.textContent=t.dataset.t;lb.classList.add('on');document.getElementById('lbx').focus()});
 const close=()=>{lb.classList.remove('on');if(last)last.focus()};
